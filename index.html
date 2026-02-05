@@ -1,0 +1,164 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f4d35e" />
+  <title>리듬로그 - 체력과 스트레스를 게임처럼</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <div class="ambient"></div>
+  <main class="app">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">RHYTHM LOG</p>
+        <h1>리듬로그</h1>
+        <p class="tagline">30분마다 짧은 체크인. 체력과 스트레스를 게임처럼 관리하세요.</p>
+      </div>
+      <div class="hero-note">
+        <span>데이터는 이 기기에만 저장됩니다.</span>
+        <span>의료 진단 도구가 아닙니다.</span>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <div class="card-header">
+          <h2>현재 상태</h2>
+          <p id="lastCheckin" class="subtle">아직 체크인이 없습니다.</p>
+        </div>
+        <div class="meter" data-meter="energy">
+          <div class="meter-header">
+            <span>체력</span>
+            <span id="energyValue">--</span>
+          </div>
+          <div class="bar"><div id="energyFill" class="fill energy"></div></div>
+        </div>
+        <div class="meter" data-meter="fatigue">
+          <div class="meter-header">
+            <span>피로</span>
+            <span id="fatigueValue">--</span>
+          </div>
+          <div class="bar"><div id="fatigueFill" class="fill fatigue"></div></div>
+        </div>
+        <div class="meter" data-meter="stress">
+          <div class="meter-header">
+            <span>스트레스</span>
+            <span id="stressValue">--</span>
+          </div>
+          <div class="bar"><div id="stressFill" class="fill stress"></div></div>
+        </div>
+        <div class="summary">
+          <div>
+            <p>오늘 평균 체력</p>
+            <strong id="avgEnergy">--</strong>
+          </div>
+          <div>
+            <p>오늘 평균 피로</p>
+            <strong id="avgFatigue">--</strong>
+          </div>
+          <div>
+            <p>오늘 평균 스트레스</p>
+            <strong id="avgStress">--</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>체크인</h2>
+          <p class="subtle">2~5초 안에 끝나는 짧은 입력</p>
+        </div>
+        <form id="checkinForm" class="checkin">
+          <div class="field">
+            <label for="mood">기분</label>
+            <input id="mood" type="range" min="0" max="100" value="50" />
+            <div class="range-meta"><span>낮음</span><strong id="moodValue">50</strong><span>좋음</span></div>
+          </div>
+          <div class="field">
+            <label for="stress">스트레스</label>
+            <input id="stress" type="range" min="0" max="100" value="45" />
+            <div class="range-meta"><span>낮음</span><strong id="stressInputValue">45</strong><span>높음</span></div>
+          </div>
+          <div class="field">
+            <label for="fatigue">피로</label>
+            <input id="fatigue" type="range" min="0" max="100" value="40" />
+            <div class="range-meta"><span>낮음</span><strong id="fatigueInputValue">40</strong><span>높음</span></div>
+          </div>
+          <div class="field">
+            <label for="energy">체감 체력</label>
+            <input id="energy" type="range" min="0" max="100" value="60" />
+            <div class="range-meta"><span>바닥</span><strong id="energyInputValue">60</strong><span>충만</span></div>
+          </div>
+          <div class="field">
+            <label for="note">짧은 메모 (선택)</label>
+            <input id="note" type="text" maxlength="40" placeholder="예: 회의 2시간, 점심 건너뜀" />
+          </div>
+          <div class="actions">
+            <button type="submit" class="primary">체크인 저장</button>
+            <button type="button" id="quickLow" class="ghost">지금 바쁨</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <div class="card-header">
+          <h2>리듬 설정</h2>
+          <p class="subtle">앱이 열려 있는 동안만 알림이 작동합니다.</p>
+        </div>
+        <div class="rhythm">
+          <label class="select">
+            체크인 간격
+            <select id="intervalSelect">
+              <option value="15">15분</option>
+              <option value="30" selected>30분</option>
+              <option value="45">45분</option>
+              <option value="60">60분</option>
+            </select>
+          </label>
+          <label class="toggle">
+            <input id="reminderToggle" type="checkbox" />
+            <span>알림 켜기</span>
+          </label>
+          <div class="countdown">
+            <p>다음 체크인</p>
+            <strong id="nextCheckin">--</strong>
+          </div>
+          <button id="snooze" class="ghost" type="button">10분 뒤로 미루기</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>최근 기록</h2>
+          <p class="subtle">최근 7회 기록만 표시됩니다.</p>
+        </div>
+        <ul id="history" class="history"></ul>
+        <div class="data-actions">
+          <button id="export" class="ghost" type="button">데이터 내보내기</button>
+          <button id="reset" class="danger" type="button">전체 초기화</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card note">
+      <h2>사용 팁</h2>
+      <p>홈 화면에 추가하면 앱처럼 실행됩니다. 체크인 빈도는 부담스럽지 않게 조정하세요.</p>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js');
+    }
+  </script>
+</body>
+</html>

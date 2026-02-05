@@ -1,0 +1,15 @@
+﻿{
+  "name": "리듬로그",
+  "short_name": "리듬로그",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f7efe1",
+  "theme_color": "#f4d35e",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
